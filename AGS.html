@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Mini E-commerce</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f5f5f5;
+text-align:center;
+}
+
+header{
+background:#4CAF50;
+color:white;
+padding:20px;
+}
+
+.produits{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:30px;
+}
+
+.carte{
+background:white;
+padding:20px;
+border-radius:10px;
+width:200px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+button{
+background:#ff6600;
+color:white;
+border:none;
+padding:10px 20px;
+cursor:pointer;
+border-radius:5px;
+margin-top:10px;
+}
+
+button:hover{
+background:#e65c00;
+}
+
+#paiement{
+margin-top:40px;
+display:none;
+background:white;
+padding:20px;
+width:300px;
+margin-left:auto;
+margin-right:auto;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+select{
+padding:10px;
+margin-top:10px;
+width:100%;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Mon Mini Shop</h1>
+<p>Exemple de paiement en ligne</p>
+</header>
+
+<h2>Nos produits</h2>
+
+<div class="produits">
+
+<div class="carte">
+<h3>Chaussures</h3>
+<img src="images.jpg" alt="Chaussures">
+<p>Prix : 15 000 FCFA</p>
+<button onclick="acheter('Chaussures',15000)">Acheter</button>
+</div>
+
+<div class="carte">
+<h3>Montre</h3>
+<img src="" alt="MBF-Horological-Maschine-No.-2.webp.jpg" alt="Montre">
+<p>Prix : 25 000 FCFA</p>
+<button onclick="acheter('Montre',25000)">Acheter</button>
+</div>
+
+<div class="carte">
+<h3>Casque</h3>
+<p>Prix : 10 000 FCFA</p>
+<button onclick="acheter('Casque',10000)">Acheter</button>
+</div>
+
+</div>
+
+<div id="paiement">
+
+<h3>Paiement</h3>
+
+<p id="produit"></p>
+<p id="prix"></p>
+
+<label>Choisir un moyen de paiement</label>
+
+<select id="methode">
+<option>Carte bancaire</option>
+<option>PayPal</option>
+<option>Mobile Money</option>
+<option>Orange Money</option>
+<option>MTN Money</option>
+<option >Money Fusion</option>
+</select>
+
+<br><br>
+
+<button onclick="payer()">Payer maintenant</button>
+
+</div>
+
+<script>
+
+function acheter(nom, prix){
+
+document.getElementById("paiement").style.display="block"
+
+document.getElementById("produit").innerHTML="Produit : "+nom
+
+document.getElementById("prix").innerHTML="Prix : "+prix+" FCFA"
+
+}
+
+function payer(){
+
+let methode=document.getElementById("methode").value
+
+alert("Paiement effectué avec : "+methode)
+
+}
+
+</script>
+
+</body>
+</html>
